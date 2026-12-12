@@ -1,0 +1,20 @@
+services:
+  gym-track-app:
+    image: ${DOCKER_USERNAME:?required}/gym-track-app:${IMAGE_TAG:?required}
+    container_name: gym-track-app
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - /home/deployer/gym-track-app:/app-data
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /proc/1/cmdline || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
