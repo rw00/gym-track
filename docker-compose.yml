@@ -12,7 +12,7 @@ services:
     env_file:
       - .env
     volumes:
-      - /home/deployer/gym-track-app:/app-data
+      - ${DATA_DIR:-./data}:/app-data
     healthcheck:
       test: ["CMD-SHELL", "test -f /proc/1/cmdline || exit 1"]
       interval: 30s
